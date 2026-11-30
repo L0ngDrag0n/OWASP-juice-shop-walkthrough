@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="white", pad="0.10", nodesep="0.22", ranksep="0.25", dpi=180]; node [shape=box, style="rounded,filled", fillcolor="#EDF1F5", color="#65778B", fontname="DejaVu Sans", fontsize=11, margin="0.12,0.08"]; edge [color="#566D83", arrowsize=.65, fontname="DejaVu Sans", fontsize=9]; rankdir=TB; internet [label="Internet / customer"]; gateway [label="Edge firewall / router"]; dmz [label="DMZ VLAN 20
+Reverse proxy / WAF + IDS"]; app [label="App VLAN 30
+Juice Shop server"]; data [label="Data VLAN 40
+Database / backup"]; staff [label="Staff VLAN 10
+Switch + WPA3 Wi-Fi"]; mgmt [label="Management VLAN 50
+VPN + MFA / admin"]; siem [label="Monitoring VLAN 60
+SIEM / log collector"]; internet->gateway->dmz->app->data; staff->gateway; mgmt->gateway; dmz->siem [style=dashed]; app->siem [style=dashed]; {rank=same; staff; gateway; mgmt;} {rank=same; data; siem;} }
